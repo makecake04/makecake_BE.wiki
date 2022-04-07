@@ -2,6 +2,7 @@
 
 <img src="https://user-images.githubusercontent.com/94432600/161845731-81e78a42-4913-41da-a184-199dfc31f171.png" width=800>
 
+<br />
 
 **위키에는 팀이 다같이 고민했던 부분이나 문제를 해결한 과정들을 정리해놓았습니다!**
 

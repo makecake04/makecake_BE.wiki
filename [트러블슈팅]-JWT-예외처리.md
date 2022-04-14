@@ -14,7 +14,7 @@ Spring 전역으로 ExceptionHandler를 처리해두긴 했지만 security단에
   public class ExceptionHandlerFilter extends OncePerRequestFilter {
       @Override
       protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, 
-                                      IOException {
+              IOException {
           try {
               filterChain.doFilter(request, response);
           } catch (CustomException e) {

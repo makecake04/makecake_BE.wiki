@@ -4,7 +4,7 @@ JWT의 만료시간을 3일로 해두었다.
 ## 2️⃣문제원인
 JWT유효성 검사를 할 때 Exception으로 던지기만 하고 이 Exception을 따로 처리해주지 않아서 서버에만 보이게 된다.
 따라서 프론트에서 서버에러로만 떠서 이에 대한 처리를 할 수 없다.
-## 해결과정
+## 3️⃣해결과정
 Spring 전역으로 ExceptionHandler를 처리해두긴 했지만 security단에서 일어나는 예외처리는 Spring안으로 들어오기 전에 일어나는 일이므로 ExceptionHandler가 작동하지 않는다.
 따라서 security 내에서 Exception을 핸들링 해야한다.
 먼저 ExceptionHandlerFilter를 만들어 준다.

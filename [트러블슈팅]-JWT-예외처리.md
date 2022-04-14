@@ -56,5 +56,5 @@ WebSecurityConfig에서 configure(HttpSecurity http)에 등록하면 된다.
 만료된 토큰이 들어오면 서버로그에도 뜨고 response도 설정해놓은 error가 뜨게된다!
 이에따라 프론트에서 해당 error가 오면 로그인페이지로 넘겨 문제를 해결했다.
 
-## 참고자료
+## 4️⃣참고자료
 https://samtao.tistory.com/48

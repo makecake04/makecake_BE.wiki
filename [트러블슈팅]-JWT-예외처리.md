@@ -35,13 +35,17 @@ Spring 전역으로 ExceptionHandler를 처리해두긴 했지만 security단에
       }
   }
 `
+
 그다음 Exception이 일어나는 필터에 ExceptionHandlerFilter를 등록한다.
 WebSecurityConfig에서 configure(HttpSecurity http)에 등록하면 된다.
+
 `
   http.addFilterBefore(exceptionHandlerFilter, JwtAuthorizationFilter.class);
   http.addFilterBefore(exceptionHandlerFilter, JwtAuthenticationFilter.class);
 `
+
 유효성 검사를 하는 JwtAuthoricationFilter에서 Exception을 던진다.
+
 `
   if (expireDate.before(now)) {
     throw new CustomException(ErrorCode.EXPIRED_JWT);

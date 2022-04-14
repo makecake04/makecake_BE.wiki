@@ -9,32 +9,31 @@ Spring 전역으로 ExceptionHandler를 처리해두긴 했지만 security단에
 따라서 security 내에서 Exception을 핸들링 해야한다.
 먼저 ExceptionHandlerFilter를 만들어 준다.
 `
-@Slf4j
-@Component
-public class ExceptionHandlerFilter extends OncePerRequestFilter {
-    @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        // 필터체인중에 CustomException을 캐치
-        try {
-            filterChain.doFilter(request, response);
-        } catch (CustomException e) {
-            ErrorCode errorCode = e.getErrorCode();
-            log.error("error response : " + errorCode.name());
-            setErrorResponse(response, errorCode);
-        }
-    }
+  @Slf4j
+  @Component
+  public class ExceptionHandlerFilter extends OncePerRequestFilter {
+      @Override
+      protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, 
+                                      IOException {
+          try {
+              filterChain.doFilter(request, response);
+          } catch (CustomException e) {
+              ErrorCode errorCode = e.getErrorCode();
+              log.error("error response : " + errorCode.name());
+              setErrorResponse(response, errorCode);
+          }
+      }
 
-    // 반환할 response 작성
-    public void setErrorResponse(HttpServletResponse response, ErrorCode errorCode) throws IOException {
-        response.setStatus(errorCode.getHttpStatus().value());
-        response.setContentType("application/json;charset=UTF-8");
-        response.getWriter().println("{ \"status\" : " + errorCode.getHttpStatus().value()
-                + ", \"error\" : \"" + errorCode.getHttpStatus().name()
-                + "\", \"code\" : \"" + errorCode.name()
-                + "\", \"message\" : \"" + errorCode.getMessage()
-                + "\" }");
-    }
-}
+      public void setErrorResponse(HttpServletResponse response, ErrorCode errorCode) throws IOException {
+          response.setStatus(errorCode.getHttpStatus().value());
+          response.setContentType("application/json;charset=UTF-8");
+          response.getWriter().println("{ \"status\" : " + errorCode.getHttpStatus().value()
+                  + ", \"error\" : \"" + errorCode.getHttpStatus().name()
+                  + "\", \"code\" : \"" + errorCode.name()
+                  + "\", \"message\" : \"" + errorCode.getMessage()
+                  + "\" }");
+      }
+  }
 `
 
 그다음 Exception이 일어나는 필터에 ExceptionHandlerFilter를 등록한다.

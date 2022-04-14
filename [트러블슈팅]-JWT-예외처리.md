@@ -8,8 +8,7 @@ JWT유효성 검사를 할 때 Exception으로 던지기만 하고 이 Exception
 Spring 전역으로 ExceptionHandler를 처리해두긴 했지만 security단에서 일어나는 예외처리는 Spring안으로 들어오기 전에 일어나는 일이므로 ExceptionHandler가 작동하지 않는다.
 따라서 security 내에서 Exception을 핸들링 해야한다.
 먼저 ExceptionHandlerFilter를 만들어 준다.
-`
-  @Slf4j
+` @Slf4j
   @Component
   public class ExceptionHandlerFilter extends OncePerRequestFilter {
       @Override
@@ -33,8 +32,7 @@ Spring 전역으로 ExceptionHandler를 처리해두긴 했지만 security단에
                   + "\", \"message\" : \"" + errorCode.getMessage()
                   + "\" }");
       }
-  }
-`
+  }`
 
 그다음 Exception이 일어나는 필터에 ExceptionHandlerFilter를 등록한다.
 WebSecurityConfig에서 configure(HttpSecurity http)에 등록하면 된다.

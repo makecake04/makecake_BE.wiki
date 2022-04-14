@@ -1,7 +1,7 @@
 ## 1️⃣ 문제상황
 JWT의 만료시간을 3일로 해두었다.
 서비스를 개시한지 3일후 주말, 처음 서비스를 이용했던 유저들이 JWT가 만료되어 서비스 이용에 불편을 겪었다.
-## 문제원인
+## 2️⃣문제원인
 JWT유효성 검사를 할 때 Exception으로 던지기만 하고 이 Exception을 따로 처리해주지 않아서 서버에만 보이게 된다.
 따라서 프론트에서 서버에러로만 떠서 이에 대한 처리를 할 수 없다.
 ## 해결과정
@@ -55,3 +55,6 @@ WebSecurityConfig에서 configure(HttpSecurity http)에 등록하면 된다.
 ![image](https://user-images.githubusercontent.com/97424104/163302814-32617b49-333a-4965-8c91-1eecb4470fe2.png)
 만료된 토큰이 들어오면 서버로그에도 뜨고 response도 설정해놓은 error가 뜨게된다!
 이에따라 프론트에서 해당 error가 오면 로그인페이지로 넘겨 문제를 해결했다.
+
+## 참고자료
+https://samtao.tistory.com/48
